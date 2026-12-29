@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiadi Jatti Enterprise - Product Detail</title>
+  <link rel="stylesheet" href="header_footer.css" />
+  <link rel="stylesheet" href="Product_detail.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="Aiadi Jatti Logo.png" alt="Aiadi Jatti Logo" />
+    </div>
+    <nav>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Product(BedFrame).html">Product</a></li>
+        <li><a href="Contact.html">Contact Us</a></li>
+        <li><a href="About.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <a href="Favourite.html"><i class="fas fa-heart header-heart"></i></a>
+      <a href="Cart.html" class="active" style="position: relative;">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartCount" style="
+          position: absolute;
+          top: 5px;
+          right: 0px;
+          background-color: #d9534f;
+          color: #fff;
+          font-size: 12px;
+          padding: 3px 6px;
+          border-radius: 50%;
+          font-weight: bold;
+          display: none;
+        ">0</span>
+      </a>
+      <a href="Profile.html" class="active"><i class="fas fa-user"></i></a>
+    </div>
+  </header>
+
+  <div class="back-button">
+  <a href="javascript:history.back()">
+    <i class="fas fa-arrow-left"></i> 
+  </a>
+</div>
+
+
+  <div id="toast" style="
+  visibility: hidden;
+  min-width: 250px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 16px;
+  position: fixed;
+  z-index: 999;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  font-size: 14px;
+  transition: visibility 0s, opacity 0.5s ease-in-out;
+  opacity: 0;
+">Sample toast</div>
+
+
+    <main class="product-detail">
+    <div class="product-detail-container">
+      <div class="product-img">
+        <img id="product-image" src="" alt="Product Image" />
+      </div>
+      <div class="product-content">
+        <div id="product-badge"></div> 
+        <h2 id="product-name"></h2>
+        <p class="product-price" id="product-price"></p>
+        
+        <!-- Quantity and Buttons -->
+        <div class="quantity-actions">
+          <button onclick="changeQuantity(-1)">-</button>
+          <input type="text" id="quantity" value="1" readonly>
+          <button onclick="changeQuantity(1)">+</button>
+        </div>
+
+        <div class="action-buttons">
+          <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+          <button class="fav-btn" onclick="toggleFavourite(this)">
+              <i class="fas fa-heart"></i>
+</button>
+
+        </div>
+
+        <!-- Description -->
+        <h3>Product Description</h3>
+        <p id="product-description"></p>
+      </div>
+    </div>
+  </main>
+
+  
+
+<script>
+  const products = [
+    {
+        id:"pinto-series-bunk-bed-frame-with-staircase-drawer(super-single-over-king)",
+        isNew: true,
+        name: "Pinto Series Bunk Bed Frame With Staircase Drawer (Super Single Over King)",
+        image: "BedFrame/product1.png",
+        price: "RM6,500.00",
+        oldPrice: null,
+        description:"The Pinto Series Bunk Bed Frame redefines space-saving comfort with a smart and stylish design—perfect for growing families or shared bedrooms. Featuring a Super Single upper bed over a spacious King-sized lower bed, this unique configuration offers both versatility and extra sleeping space without sacrificing style.\nCrafted from durable, high-quality wood, the Pinto Bunk Bed combines functionality with refined aesthetics. The built-in staircase drawer system provides safe and easy access to the upper bunk while doubling as a practical storage solution for clothes, toys, or bedding. Each step features a pull-out drawer, helping you maximize every inch of space in an organized and accessible way.\nDesigned with clean lines and a natural wood finish, this bed frame blends seamlessly into modern and minimalist interiors. Safety rails on the upper bunk and a solid slatted base ensure durability, support, and peace of mind.\nWhether it’s for siblings, sleepovers, or multi-purpose guest rooms, the Pinto Series Bunk Bed Frame With Staircase Drawer offers a stylish, sturdy, and space-efficient solution for modern living."
+      },
+      {
+        id:"pinto-series-bunk-bed-frame-with-ladder(single-over-queen)",
+        name: "Pinto Series Bunk Bed Frame With Ladder (Single Over Queen)",
+        image: "BedFrame/product2.png",
+        price: "RM4,500.00",
+        oldPrice: null,
+        isNew: true,
+        description:"Designed for both style and functionality, the Pinto Series Bunk Bed Frame With Ladder is a smart solution for modern families who want to maximize space without compromising comfort. Featuring a Single bed on top and a spacious Queen bed below, this bunk bed is perfect for siblings, guest rooms, or multi-use spaces.\nCrafted from sturdy, high-quality materials, the Pinto bunk bed ensures long-lasting durability and strong support. The built-in ladder offers safe and easy access to the upper bunk, while integrated safety rails provide added protection for peace of mind.\nWith its clean lines and minimalist design, the Pinto Series blends effortlessly into a variety of interior styles—from cozy and contemporary to sleek and Scandinavian. Whether it’s for everyday use or occasional sleepovers, this space-saving bunk bed delivers both practicality and timeless appeal."
+      },
+      {
+        id:"pinto-series-bunk-bed-frame-with-ladder(single-over-single)",
+        name: "Pinto Series Bunk Bed Frame With Ladder (Single Over Single)",
+        image: "BedFrame/product3.png",
+        price: "RM3,500.00",
+        oldPrice:null,
+        isNew: true,
+        description:"The Pinto Series Bunk Bed Frame With Ladder (Single Over Single) is a smart, space-saving solution designed for style, safety, and functionality. Perfect for shared bedrooms, guest rooms, or maximizing vertical space in smaller homes, this bunk bed offers comfortable sleeping arrangements without sacrificing floor space.\nCrafted from sturdy, high-quality materials, the frame ensures long-lasting durability and stability. The built-in ladderallows for easy and safe access to the upper bunk, while integrated safety rails provide added protection for peace of mind—especially for younger sleepers.\nWith its clean lines and modern design, the Pinto bunk bed blends effortlessly into any interior style, from minimalistic to contemporary. Compact and efficient, it’s ideal for siblings, sleepovers, or any household looking to make the most of their space with a touch of timeless charm."
+      },
+      {
+        id:"vanilla-series-super-single-bunk-bed-frame",
+        name: "Vanilla Series Super Single Bunk Bed Frame",
+        image: "BedFrame/product4.png",
+        price: "RM2,500.00",
+        oldPrice: null,
+        isNew: false,
+        description:"Elevate your space with the elegant and functional Vanilla Series Super Single Bunk Bed Frame—a perfect blend of comfort, style, and space-saving design. Crafted to suit modern lifestyles, this bunk bed features two super single-sized beds, offering generous sleeping space ideal for growing children, teenagers, or guests.\nThe soft vanilla-toned finish adds a warm, calming touch to any room, making it a versatile addition to both kids' and guest bedrooms. Built from sturdy, high-quality materials, the frame ensures stability and long-lasting durability, while the built-in ladder and upper safety rails provide easy access and secure sleeping arrangements.\nWhether you’re furnishing a shared room or simply optimizing your floor space, the Vanilla Series Super Single Bunk Bed Frame combines practicality with timeless design—bringing effortless charm and functionality to your home."
+      },
+      {
+        id:"vanilla-series-loaf-single-bed-frame",
+        name: "Vanilla Series Loaf Single Bed Frame",
+        image: "BedFrame/product5.png",
+        price: "RM1,800.00",
+        oldPrice: null,
+        isNew: false,
+        description:"Simple, stylish, and thoughtfully designed—the Vanilla Series Loaf Single Bed Frame offers a warm and inviting foundation for restful sleep. With its clean lines and smooth vanilla-toned finish, this bed frame adds a touch of softness and elegance to any bedroom, from kids’ rooms to minimalist guest spaces.\nCrafted from sturdy, high-quality materials, the Loaf Single Bed Frame provides strong support and long-lasting durability. Its low-profile design makes it easy for children to climb in and out, while also creating a spacious, airy feel in smaller rooms.\nPerfect on its own or paired with other Vanilla Series pieces, this bed frame blends timeless charm with everyday comfort—making it a practical and stylish choice for modern living."
+      },
+      {
+        id:"pinto-series-midsleeper-and-cabin-single-bed-frame",
+        name: "Pinto Series Midsleeper and Cabin Single Bed Frame",
+        image: "BedFrame/product6.png",
+        price: "RM3,800.00",
+        oldPrice: null,
+        isNew: false,
+        description:"Smart, stylish, and space-efficient, the Pinto Series Midsleeper and Cabin Single Bed Frame is designed to make the most of any bedroom. Elevated just the right height for children, this midsleeper bed combines sleep, storage, and play—all in one compact footprint.\nCrafted from durable, child-safe materials, the bed features a sturdy single-sized sleeping area above, with a versatile cabin-style space below—perfect for storage units, a reading nook, or imaginative play. The built-in ladder provides safe and easy access to the top bunk, while raised side panels offer added safety during sleep.\nWith its clean design and warm natural finish, the Pinto Midsleeper fits seamlessly into both contemporary and classic interiors. Ideal for growing children, shared rooms, or small spaces, it transforms everyday routines into fun, organized experiences."
+      },
+      {
+        id:"pinto-series-queen-bed-frame",
+        name: "Pinto Series Queen Bed Frame",
+        image: "BedFrame/product7.png",
+        price: "RM2,350.00",
+        oldPrice: null,
+        isNew: false,
+        description:"The Pinto Series Queen Bed Frame is a perfect blend of timeless design and everyday comfort. With its clean lines and warm wood finish, this bed frame brings natural elegance and understated charm to any bedroom setting—whether modern, minimalist, or rustic.\nExpertly crafted from durable, high-quality materials, the Pinto Queen Bed Frame offers sturdy support and long-lasting stability. Its spacious queen-sized layout ensures a comfortable night's sleep, while the thoughtfully designed frame adds a touch of sophistication without overwhelming your space.\nIdeal for master bedrooms or guest rooms, the Pinto Series Queen Bed Frame delivers both style and substance—making it a beautiful and dependable centerpiece for your restful retreat."
+      },
+      {
+        id:"vanilla-series-canopy-single-bed-frame",
+        name: "Vanilla Series Canopy Single Bed Frame",
+        image: "BedFrame/product8.png",
+        price: "RM2,480.00",
+        oldPrice: "RM3700.00",
+        isNew: false,
+        description:"Create a cozy, storybook-inspired retreat with the Vanilla Series Canopy Single Bed Frame—a charming blend of playful elegance and timeless design. Finished in a soft, creamy vanilla tone, this bed frame transforms any child’s bedroom into a whimsical sanctuary for rest, play, and imagination.\nDesigned with a full canopy structure, it offers endless styling possibilities—drape it with fabric for a fairytale look, decorate with lights for a magical glow, or keep it open for a clean, airy feel. Crafted from sturdy, child-safe materials, the frame ensures reliable support and long-lasting durability.\nWith its gentle color palette and graceful silhouette, the Vanilla Series Canopy Single Bed Frame adds warmth, personality, and a touch of enchantment to any space—making bedtime something to look forward to."
+      },
+      {
+        id:"vanilla-tall-chest",
+        name: "Vanilla Tall Chest",
+        image: "Cupboard/product1.png",
+        price: "RM1,400.00",
+        oldPrice: null,
+        isNew: true,
+        description:"The Vanilla Tall Chest is a sleek and stylish storage solution designed to make the most of vertical space without compromising on elegance. Featuring a soft vanilla finish and a clean, minimalist silhouette, this tall chest adds a calming, refined touch to any bedroom, dressing room, or living area.\nWith multiple spacious drawers, it offers ample storage for clothing, accessories, or household essentials—keeping your space neat and organized. The smooth-glide drawers are easy to open and close, while the sturdy construction ensures long-lasting durability.\nPerfect for compact spaces or as a statement piece in larger rooms, the Vanilla Tall Chest combines functionality with timeless charm, making it a must-have addition to your home."
+      },
+      {
+        id:"pinto-tall-chest",
+        name: "Pinto Tall Chesst",
+        image: "Cupboard/product2.png",
+        price: "RM1,000.00",
+        oldPrice: null,
+        isNew: true,
+        description:"The Pinto Tall Chest is a refined storage piece that combines vertical elegance with everyday practicality. Designed with clean lines and a contemporary profile, this tall chest is perfect for maximizing storage in smaller spaces without overwhelming the room.\nCrafted from durable materials and finished in a warm, natural tone, the Pinto Tall Chest features multiple spacious drawers—ideal for organizing clothing, linens, or personal items. Each drawer glides smoothly for easy access, while the solid construction ensures stability and long-term use.\nWhether placed in a bedroom, dressing area, or hallway, the Pinto Tall Chest brings both functionality and understated style, making it a versatile addition to modern and minimalist interiors alike."
+      },
+      {
+        id:"vanilla-chest-of-3-drawers-with-extension",
+        name: "Vanilla Chest of 3 Drawers with extension",
+        image: "Cupboard/product3.png",
+        price: "RM1,400.00",
+        oldPrice: "RM1,550.00",
+        isNew: true,
+        description:"The Vanilla Chest of 3 Drawers with Extension is a beautifully crafted storage piece that blends timeless design with modern functionality. Finished in a soft vanilla hue, this chest brings a sense of warmth and calm to any room—perfect for bedrooms, nurseries, or stylish living spaces.\nFeaturing three spacious drawers, it provides ample room to neatly store clothing, accessories, or everyday essentials. The built-in extension compartment offers extra storage or display space—ideal for baby care items, personal décor, or frequently used items, all within easy reach.\nCrafted from sturdy materials with smooth-glide drawers and a clean silhouette, the Vanilla Chest of 3 Drawers with Extension offers both beauty and practicality—making it a versatile and elegant solution for your home."
+      },
+      {
+        id:"pinto-chest-of-3-drawers-without-extension",
+        name: "Pinto Chest of 3 Drawers without extension",
+        image: "Cupboard/product4.png",
+        price: "RM1,000.00",
+        oldPrice: null,
+        isNew: false,
+        description:"The Vanilla Big Bookshelf is a spacious and elegant storage solution designed to make a bold statement in any room. Featuring a clean, timeless design in a soft vanilla finish, this bookshelf offers generous shelf space for storing books, showcasing decorative items, or organizing household essentials.\nWith its tall frame and multiple wide shelves, the Vanilla Big Bookshelf is perfect for living rooms, studies, offices, or even bedrooms—anywhere you need both function and style. Its sturdy construction ensures durability and stability, while the neutral tone complements both modern and traditional interiors.\nWhether used as a standalone piece or paired with other furniture, the Vanilla Big Bookshelf brings warmth, organization, and a touch of sophistication to your space."
+      },
+      {
+        id:"pinto-book-case",
+        name: "Pinto Book Case",
+        image: "Bookshelf/product1.png",
+        price: "RM528.00",
+        oldPrice: null,
+        isNew: true,
+        description:"The Pinto Bookcase is a stylish and functional storage solution, ideal for modern and classic interiors alike. Crafted with clean lines and a sturdy frame, this bookcase features multiple open shelves, offering ample space to organize books, display decorative items, or store everyday essentials. Whether placed in a living room, study, or office, the Pinto Bookcase adds a touch of sophistication and practicality to any space. Its minimalist design ensures it blends seamlessly with various décor styles, while the durable wood (or engineered wood) construction ensures long-lasting use."
+      },
+      {
+        id:"4-tier-stacking-bookshelf",
+        name: "4 Tier Stacking Bookshelf",
+        image: "Bookshelf/product4.png",
+        price: "RM396.00",
+        oldPrice: null,
+        isNew: true,
+        description:"Maximize your storage and display space with this versatile 4-Tier Stacking Bookshelf. Designed with practicality and style in mind, this bookshelf features four spacious shelves that provide ample room for books, plants, decorative items, or office supplies. Its stackable design allows you to customize the height by adding or removing tiers as needed, making it perfect for small spaces or expanding collections.\nCrafted from durable materials, the bookshelf offers stability and a clean, modern look that complements any room—be it your living area, bedroom, study, or office. Easy to assemble and lightweight enough to move around, the 4-Tier Stacking Bookshelf is a smart and stylish solution for organizing your space."
+      },
+      {
+        id:"3-tier-stacking-bookshelf",
+        name: "3 Tier Stacking Bookshelf",
+        image: "Bookshelf/product3.png",
+        price: "RM297.00",
+        oldPrice: null,
+        isNew: true,
+        description:"The 3-Tier Stacking Bookshelf offers a compact yet stylish storage solution, perfect for organizing your favorite books, displaying décor, or keeping daily essentials within reach. With three spacious open shelves, this unit is ideal for use in bedrooms, living rooms, home offices, or small spaces.\nIts stackable design allows you to expand vertically by adding more tiers, giving you the flexibility to customize your storage as your needs grow. Made from sturdy and durable materials, this bookshelf ensures long-lasting use while maintaining a sleek, minimalist appearance that fits seamlessly with any interior style."
+      },
+      {
+        id:"vanilla-big-bookshelf",
+        name: "Vanilla Big Bookshelf",
+        image: "Bookshelf/product5.png",
+        price: "RM1,100.00",
+        oldPrice: "RM1,250",
+        isNew: false,
+        description:"The Vanilla Big Bookshelf is a spacious and elegant storage solution designed to make a bold statement in any room. Featuring a clean, timeless design in a soft vanilla finish, this bookshelf offers generous shelf space for storing books, showcasing decorative items, or organizing household essentials.\nWith its tall frame and multiple wide shelves, the Vanilla Big Bookshelf is perfect for living rooms, studies, offices, or even bedrooms—anywhere you need both function and style. Its sturdy construction ensures durability and stability, while the neutral tone complements both modern and traditional interiors.\nWhether used as a standalone piece or paired with other furniture, the Vanilla Big Bookshelf brings warmth, organization, and a touch of sophistication to your space."
+      },
+      {
+        id:"pinto-dollhouse-bookshelf",
+        name: "Pinto Dollhouse Bookshelf",
+        image: "Bookshelf/product2.png",
+        price: "RM1,000.00",
+        oldPrice: null,
+        isNew: false,
+        description:"Add charm and functionality to any child’s room with the Pinto Dollhouse Bookshelf—a delightful blend of imaginative design and practical storage. Shaped like a classic dollhouse, this bookshelf features multiple compartments of varying sizes, perfect for storing books, toys, and decorative items while also inspiring creative play.\nCrafted from durable, child-safe materials, the Pinto Dollhouse Bookshelf is built to last and finished in soft, neutral tones that complement any nursery or playroom décor. Its playful silhouette sparks joy while encouraging kids to keep their space tidy and organized.\nWhether used as a bookshelf, display shelf, or pretend playhouse, the Pinto Dollhouse Bookshelf is a versatile and charming addition to any child’s space."
+      },
+      {
+        id:"vanilla-dollhouse-bookshelf",
+        name: "Vanilla Dollhouse Bookshelf",
+        image: "Bookshelf/product6.png",
+        price: "RM1,000.00",
+        oldPrice: null,
+        isNew: false,
+        description:"The Vanilla Dollhouse Bookshelf brings a perfect combination of whimsical design and everyday functionality to your child’s room. Shaped like a charming dollhouse and finished in a soft vanilla hue, this bookshelf doubles as both a practical storage unit and an imaginative play space.\nFeaturing multiple open shelves in various sizes, it's ideal for organizing books, toys, and keepsakes while encouraging creative pretend play. Crafted from durable, child-safe materials, the bookshelf is built to withstand daily use and designed with smooth edges for added safety.\nWhether used as a decorative centerpiece or a functional organizer, the Vanilla Dollhouse Bookshelf adds a sweet and playful touch to nurseries, bedrooms, or playrooms—making cleanup fun and stylish."
+      },
+      {
+        id:"fancy-hat-knobs",
+        name: "Fancy Hat Knobs (6pcs)",
+        image: "Knob/product1.png",
+        price: "RM72.00",
+        oldPrice: "RM90.00",
+        isNew: true,
+        description:"A fun and playful set of 6 hat-shaped knobs—perfect for adding character to drawers, cabinets, or kids’ furniture."
+      },
+      {
+        id:"dinasour-knobs",
+        name: "Dinosaur Knobs (6pcs)",
+        image: "Knob/product2.png",
+        price: "RM72.00",
+        oldPrice: "RM90.00",
+        isNew: true,
+        description:"Bring a roar of fun to your furniture with this set of 6 dinosaur-shaped knobs—perfect for kids' rooms, drawers, or cabinets."
+      },
+      {
+        id:"christmas-knobs",
+        name: "Christmas Knobs (6pcs)",
+        image: "Knob/product3.png",
+        price: "RM72.00",
+        oldPrice: "RM90.00",
+        isNew: true,
+        description:"Add festive charm to your furniture with this set of 6 Christmas-themed knobs—perfect for holiday décor, drawers, and cabinets."
+      },
+      {
+        id:"butterfly-knobs",
+        name: "Butterfly Knobs (3pcs)",
+        image: "Knob/product5.png",
+        price: "RM36.00",
+        oldPrice: null,
+        isNew: false,
+        description:"Delicate and charming, this set of 3 butterfly-shaped knobs adds a touch of elegance to drawers, cabinets, or nursery furniture."
+      },
+      {
+        id:"hand-painted-pair-knobs",
+        name: "Hand Painted Pair Knobs (2pcs)",
+        image: "Knob/product4.png",
+        price: "RM24.00",
+        oldPrice: null,
+        isNew: false,
+        description:"A beautifully crafted pair of hand-painted knobs—perfect for adding an artisanal touch to drawers, cabinets, or accent furniture."
+      },
+      {
+        id:"bear/heart/star-knobs",
+        name: "Bear/Heart/Star Knobs (3pcs)",
+        image: "Knob/product8.png",
+        price: "RM36.00",
+        oldPrice: null,
+        isNew: false,
+        description:"A cute and playful set of 3 knobs in bear, heart, and star shapes—perfect for adding charm to kids' furniture and drawers."
+      },
+      {
+        id:"round-ball-knobs",
+        name: "Round Ball Knobs (6pcs)",
+        image: "Knob/product7.png",
+        price: "RM48.00",
+        oldPrice: null,
+        isNew: false,
+        description:"A classic and versatile set of 6 round ball knobs—ideal for adding a clean, simple touch to drawers, cabinets, or wardrobes."
+      },
+      {
+        id:"doggy-knobs",
+        name: "Doggy Knobs (5pcs)",
+        image: "Knob/product6.png",
+        price: "RM40.00",
+        oldPrice: null,
+        isNew: false,
+        description:"Adorable and fun, this set of 5 dog-shaped knobs adds a playful touch to kids' furniture, drawers, or cabinets."
+      },
+      {
+        id: "pinto-side-table",
+        name: "Pinto Side Table",
+        image: "SideTable/product1.png",
+        price: "RM250.00",
+        oldPrice: null,
+        isNew: true,
+        description: "Simple, elegant, and versatile—the Pinto Side Table is a perfect addition to any living space. With its clean lines and compact design, this side table offers both style and practicality. Whether placed beside a sofa, bed, or reading chair, it provides a convenient surface for your essentials—like lamps, books, or a warm cup of coffee.\nCrafted from durable materials and designed with a minimalist aesthetic, the Pinto Side Table blends seamlessly with modern, Scandinavian, or contemporary interiors. Its sturdy structure ensures everyday functionality, while its subtle design makes it a timeless piece you can enjoy for years.\nIdeal for small spaces or as an accent piece, the Pinto Side Table delivers understated charm and practical utility."
+      },
+      {
+        id: "vanilla-side-table",
+        name: "Vanilla Side Table",
+        image: "SideTable/product2.png",
+        price: "RM275.00",
+        description: "The Vanilla Side Table is a beautifully crafted accent piece...",
+        oldPrice: null,
+        isNew: true,
+        description:"The Vanilla Side Table is a beautifully crafted accent piece that brings a touch of warmth and elegance to any room. Finished in a soft, creamy vanilla tone, this side table complements a wide range of interior styles—from modern minimalism to cozy rustic charm.\nCompact yet functional, it offers a convenient surface for your daily essentials—perfect for placing beside a sofa, armchair, or bed. Whether you use it to hold a lamp, your favorite book, or a cup of coffee, the Vanilla Side Table delivers both style and utility.\nBuilt from sturdy, high-quality materials with smooth edges and a clean silhouette, it’s an ideal addition for those seeking a balance of beauty and practicality in their living space."
+    }
+  ];
+
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id");
+  const product = products.find(p => p.id === productId);
+
+  if (product) {
+    document.getElementById("product-name").textContent = product.name;
+    document.getElementById("product-image").src = product.image;
+    document.getElementById("product-image").alt = product.name;
+    document.getElementById("product-price").textContent = product.price;
+    document.getElementById("product-description").textContent = product.description;
+    if (product.isNew) {
+      document.getElementById("product-badge").innerHTML = `<span class="new-badge">New</span>`;
+}
+  }
+
+  function changeQuantity(amount) {
+    const input = document.getElementById("quantity");
+    let value = parseInt(input.value);
+    value = isNaN(value) ? 1 : value + amount;
+    input.value = value < 1 ? 1 : value;
+  }
+
+  function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.innerText = message;
+  toast.style.visibility = "visible";
+  toast.style.opacity = "1";
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.visibility = "hidden";
+  }, 2000);
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.innerText = message;
+  toast.style.visibility = "visible";
+  toast.style.opacity = "1";
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.visibility = "hidden";
+  }, 2000);
+}
+
+  function addToCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const quantity = parseInt(document.getElementById("quantity").value) || 1;
+    cart.push({ ...product, quantity });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showToast(`${product.name} added to cart`);
+    updateCartCount();
+  }
+
+  function toggleFavourite(button) {
+    const heartIcon = button.querySelector(".fa-heart");
+    heartIcon.classList.toggle("active");
+
+    let favourites = JSON.parse(localStorage.getItem("favourites")) || [];
+    const exists = favourites.some(item => item.id === product.id);
+
+    if (!exists) {
+      favourites.push(product);
+      showToast(`${product.name} added to favourites`);
+    } else {
+      favourites = favourites.filter(item => item.id !== product.id);
+      showToast(`${product.name} removed from favourites`);
+    }
+
+    localStorage.setItem("favourites", JSON.stringify(favourites));
+  }
+
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const totalQuantity = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+    const cartCountEl = document.getElementById("cartCount");
+    if (!cartCountEl) return;
+
+    if (totalQuantity > 0) {
+      cartCountEl.textContent = totalQuantity;
+      cartCountEl.style.display = "inline-block";
+    } else {
+      cartCountEl.style.display = "none";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    updateCartCount();
+
+    // Pre-fill heart icon if already in favourites
+    const favourites = JSON.parse(localStorage.getItem("favourites")) || [];
+    if (favourites.some(item => item.id === product.id)) {
+      const favBtn = document.querySelector(".fav-btn .fa-heart");
+      favBtn.classList.add("active");
+    }
+  });
+
+  if (product) {
+  document.getElementById("product-name").textContent = product.name;
+  document.getElementById("product-image").src = product.image;
+  document.getElementById("product-image").alt = product.name;
+  
+  // 💡 Show price + old price if available
+  const priceEl = document.getElementById("product-price");
+  priceEl.innerHTML = product.price;
+  if (product.oldPrice) {
+    priceEl.innerHTML += ` <span class="old-price">${product.oldPrice}</span>`;
+  }
+
+  document.getElementById("product-description").textContent = product.description;
+}
+
+</script>
+
+
+</body>
+</html>

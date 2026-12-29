@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aiadi Jatti Enterprise</title>
+  <link rel="stylesheet" href="header_footer.css" />
+  <link rel="stylesheet" href="Cart.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="Aiadi Jatti Logo.png" alt="Aiadi Jatti Logo" />
+    </div>
+    <nav>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Product(BedFrame).html">Product</a></li>
+        <li><a href="Contact.html">Contact Us</a></li>
+        <li><a href="About.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+    <a href="Favourite.html"><i class="fas fa-heart header-heart"></i></a>
+    <a href="Cart.html" class="active" style="position: relative;">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount" style="
+        position: absolute;
+        top: 5px;
+        right: 0px;
+        background-color: #d9534f;
+        color: #fff;
+        font-size: 12px;
+        padding: 3px 6px;
+        border-radius: 50%;
+        font-weight: bold;
+        display: none;
+      ">0</span>
+      </a>
+      <a href="Profile.html"class="active"><i class="fas fa-user"></i></a>
+    </div>
+  </header>
+
+ <div class="cart-container" style="display: flex; padding: 20px; font-family: 'Segoe UI', sans-serif;">
+    <!-- Left Side: Products Table -->
+    <div class="cart-left">
+      <h2>My Shopping Cart</h2>
+      <table style="width:100%; border-collapse: collapse; box-shadow:0px 2px 6px rgba(0,0,0,0.1)">
+        <thead style="background-color: #8b5d3d; color: #fff;">
+          <tr>
+            <th style="padding:12px;"></th>
+            <th style="padding:12px;text-align:left">Picture</th>
+            <th style="padding:12px;text-align:left">Product Name</th>
+            <th style="padding:12px;text-align:left">Price (RM)</th>
+            <th style="padding:12px;text-align:left">Quantity</th>
+            <th style="padding:12px;text-align:left">Subtotal (RM)</th>
+            <th style="padding:12px;"></th>
+          </tr>
+        </thead>
+        <tbody id="cartItems"></tbody>
+      </table>
+    </div>
+
+    <div class="cart-right">
+      <div class="cart-right-header">Cart Total</div>
+      <div class="cart-summary">
+        <p>Total Amount</p>
+        <p id="totalAmount">RM 0.00</p>
+        <button class="checkout-btn">Proceed To Checkout</button>
+        <button id="clearCart" class="clear-btn">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cartItemsContainer = document.getElementById("cartItems");
+    const totalAmountEl = document.getElementById("totalAmount");
+
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cartItemsContainer.innerHTML = ""; 
+      cart.forEach((item, index) => {
+        const numericPrice = parseFloat(item.price.replace(/\D/g, "")) / 100;
+        const quantity = item.quantity || 1;
+        const subtotal = numericPrice * quantity;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td style="padding:12px;"><input type="checkbox" data-index="${index}" class="selectItem" /></td>
+            <td style="padding:12px;"><img src="${item.image}" alt="${item.name}" style="width:80px;" /></td>
+            <td style="padding:12px;"><a href="#" style="color:#2d1b0b;text-decoration:underline">${item.name}</a></td>
+            <td style="padding:12px;" class="price">${numericPrice.toFixed(2)}</td>
+            <td style="padding:12px;"><input type="number" value="${quantity}" min="1" data-index="${index}" class="quantityInput" style="width:50px;" /></td>
+            <td style="padding:12px;" class="subtotal">${subtotal.toFixed(2)}</td>
+            <td style="padding:12px;"><span style="color: red; cursor: pointer;" title="Remove" data-index="${index}" class="removeItem">🗑️</span></td>
+        `;
+        cartItemsContainer.appendChild(row);
+      });
+      updateTotal();
+    }
+
+    function updateTotal() {
+      let total = 0;
+      document.querySelectorAll(".selectItem:checked").forEach(cb => {
+        const index = cb.getAttribute("data-index");
+        const cartData = JSON.parse(localStorage.getItem("cart")) || [];
+        const item = cartData[index];
+        const quantity = item.quantity || 1;
+        const numericPrice = parseFloat(item.price.replace(/\D/g, "")) / 100;
+
+        total += quantity * numericPrice;
+      });
+      totalAmountEl.innerText = `RM ${total.toFixed(2)}`;
+    }
+
+    cartItemsContainer.addEventListener("input", (event) => {
+      if (event.target.classList.contains("quantityInput")) {
+        const index = event.target.getAttribute("data-index");
+        let cartData = JSON.parse(localStorage.getItem("cart")) || [];
+        const quantity = parseInt(event.target.value);
+        cartData[index].quantity = quantity > 0 ? quantity : 1;
+
+        localStorage.setItem("cart", JSON.stringify(cartData));
+        renderCart();
+      }
+    });
+
+    cartItemsContainer.addEventListener("change", (event) => {
+      if (event.target.classList.contains("selectItem")) {
+        updateTotal();
+      }
+    });
+
+    cartItemsContainer.addEventListener("click", (event) => {
+      if (event.target.classList.contains("removeItem")) {
+        const index = parseInt(event.target.getAttribute("data-index"));
+        let cartData = JSON.parse(localStorage.getItem("cart")) || [];
+        cartData.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cartData));
+        renderCart();
+        updateCartCount();
+      }
+    });
+
+    document.getElementById("clearCart").addEventListener("click", () => {
+      localStorage.removeItem("cart");
+      renderCart();
+      updateCartCount();
+    });
+
+    function renderCart() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cartItemsContainer.innerHTML = ""; 
+
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = `
+      <tr>
+        <td colspan="7" style="text-align:center; padding:30px; font-size:18px; color:#555;">
+           Your shopping cart is empty.
+        </td>
+      </tr>`;
+    totalAmountEl.innerText = "RM 0.00";
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    const numericPrice = parseFloat(item.price.replace(/\D/g, "")) / 100;
+    const quantity = item.quantity || 1;
+    const subtotal = numericPrice * quantity;
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td style="padding:12px;"><input type="checkbox" data-index="${index}" class="selectItem" /></td>
+      <td style="padding:12px;"><img src="${item.image}" alt="${item.name}" style="width:80px;" /></td>
+      <td style="padding:12px;"><a href="#" style="color:#2d1b0b;text-decoration:underline">${item.name}</a></td>
+      <td style="padding:12px;" class="price">${numericPrice.toFixed(2)}</td>
+      <td style="padding:12px;"><input type="number" value="${quantity}" min="1" data-index="${index}" class="quantityInput" style="width:50px;" /></td>
+      <td style="padding:12px;" class="subtotal">${subtotal.toFixed(2)}</td>
+      <td style="padding:12px;"><span style="color: red; cursor: pointer;" title="Remove" data-index="${index}" class="removeItem">🗑️</span></td>
+    `;
+    cartItemsContainer.appendChild(row);
+  });
+  updateTotal();
+  updateCartCount();
+}
+    // INITIAL RENDER
+    renderCart();
+    
+    function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const totalQuantity = cart.reduce((sum, item) => {
+    return sum + (item.quantity || 1);
+  }, 0);
+
+  const cartCountEl = document.getElementById("cartCount");
+
+  if (!cartCountEl) return;
+
+  if (totalQuantity > 0) {
+    cartCountEl.textContent = totalQuantity;
+    cartCountEl.style.display = "inline-block"; // Show the badge
+  } else {
+    cartCountEl.style.display = "none"; // Hide the badge
+  }
+}
+
+// Call this on page load
+document.addEventListener("DOMContentLoaded", updateCartCount);
+
+// Call after any cart action
+// e.g., after removing an item:
+function removeItem(index) {
+  let cartData = JSON.parse(localStorage.getItem("cart")) || [];
+  cartData.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cartData));
+  renderCart();
+  updateCartCount();
+}
+
+// Or after quantity changes:
+function quantityChanged() {
+  renderCart();
+  updateCartCount();
+}
+
+  </script>
+</body>
+</html>

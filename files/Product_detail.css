@@ -1,0 +1,161 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
+.product-detail {
+  padding: 40px;
+}
+
+
+.product-img {
+  flex: 1 1 500px;  /* Increase base size */
+  text-align: center;
+}
+
+.product-img img {
+  width: 100%;      /* Ensures it fills the container */
+  max-width: 500px; /* Cap the max size if needed */
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+
+.product-detail-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.product-content {
+  flex: 1 1 400px;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.product-content h2 {
+  font-size: 24px;
+  color: #3b200d;
+  margin-bottom: 10px;
+}
+
+.product-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #3b200d;
+  margin-bottom: 20px;
+}
+
+.quantity-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.quantity-actions button {
+  padding: 6px 12px;
+  font-size: 16px;
+  background-color: #8b5d3a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quantity-actions input {
+  width: 40px;
+  text-align: center;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.add-to-cart {
+  background-color: #8b5d3a;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.fav-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #555;
+  font-size: 18px;
+}
+
+.product-content h3 {
+  font-size: 18px;
+  color: #3b200d;
+  margin-top: 20px;
+}
+
+.product-content p {
+  line-height: 1.6;
+  color: #333;
+}
+
+.fav-btn .fa-heart.active {
+  color: red;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+
+.new-badge {
+  background-color: #a66b4f;
+  color: white;
+  font-size: 20px;
+  padding: 4px 8px;
+  margin-left: 0px;
+  border-radius: 6px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.back-button {
+  margin: 20px 40px;
+}
+
+.back-button a {
+  text-decoration: none;
+  color: #3b200d;
+  font-weight: bold;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.back-button a:hover {
+  color: #a66b4f;
+}
+
+.back-button i {
+  font-size: 18px;
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "pinto-side-table",
+    "name": "Pinto Side Table",
+    "image": "SideTable/product1.png",
+    "price": "RM6,500.00",
+    "oldPrice": "RM7,600.00",
+    "isNew": true,
+    "description": "The Pinto Side Table is crafted from premium solid wood with a modern minimalistic design. A perfect addition to any luxury living space."
+  },
+  {
+    "id": "vanilla-side-table",
+    "name": "Vanilla Side Table",
+    "image": "SideTable/product2.png",
+    "price": "RM4,500.00",
+    "oldPrice": "RM4,800.00",
+    "isNew": true,
+    "description": "The Vanilla Side Table combines elegance and function with its smooth finish and timeless craftsmanship. Great for bedrooms or living rooms."
+  }
+]

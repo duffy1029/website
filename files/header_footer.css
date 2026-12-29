@@ -1,0 +1,102 @@
+/* === General Styles === */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff;
+  color: #2d1b0b;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* === Header === */
+header {
+  background: #2d1b0b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+}
+
+.logo img {
+  height: 40px;
+  width: auto;
+}
+
+nav {
+  background-color: #2d1b0b;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  padding: 0 15px;
+}
+
+nav a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  padding: 10px;
+  transition: color 0.3s ease-in-out;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  width: 0;
+  height: 2px;
+  background-color: white;
+  transition: width 0.3s ease-in-out;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a.active {
+  color: #a47148;
+}
+
+nav a.active::after {
+  width: 100%;
+  background-color: #a47148;
+}
+
+.nav-icons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.nav-icons a {
+  color: white;
+  font-size: 20px;
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  width: 40px;
+  height: 40px;
+}
+
+.nav-icons a:hover {
+  background-color: #8a4f35;
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aiadi Jatti Enterprise</title>
+  <link rel="stylesheet" href="header_footer.css" />
+  <link rel="stylesheet" href="About.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="Aiadi Jatti Logo.png" alt="Aiadi Jatti Logo" />
+    </div>
+    <nav>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Product(BedFrame).html">Product</a></li>
+        <li><a href="Contact.html">Contact Us</a></li>
+        <li><a href="About.html" class="active">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <a href="Favourite.html"><i class="fas fa-heart header-heart"></i></a>
+      <a href="Cart.html" class="active" style="position: relative;">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartCount" style="
+          position: absolute;
+          top: 5px;
+          right: 0px;
+          background-color: #d9534f;
+          color: #fff;
+          font-size: 12px;
+          padding: 3px 6px;
+          border-radius: 50%;
+          font-weight: bold;
+          display: none;
+        ">0</span>
+      <a href="Profile.html"class="active"><i class="fas fa-user"></i></a>
+    </div>
+  </header>
+
+<section class="hero">
+  <div class="hero-overlay">
+    <h1 class="hero-title">About Us</h1>
+  </div>
+  <img src="image 54.png" alt="Hero Image" class="hero-img">
+</section>
+
+
+  <section class="intro">
+    <h2>Crafting Excellence in Furniture & Design</h2>
+    <p>Aiadi Jatti Enterprise is a trusted CNC machining subcontractor and precision mould manufacturer, serving industrial clients with high-quality fabricated components. In addition to subcontracting, we design and produce our own line of children's furniture and decorative wall display motifs, combining functionality with creative craftsmanship.</p>
+  </section>
+
+  <section class="activities">
+    <h2>Our Business Activities</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="image 55.png" alt="Own Product Line">
+        <h3>Own Product Line</h3>
+        <p>Specialized in children's furniture and aesthetic wall display motifs.</p>
+      </div>
+      <div class="card">
+        <img src="image 56.png" alt="CNC Subcontracting">
+        <h3>CNC Subcontracting Services</h3>
+        <p>Precision machining of custom parts for various industries.</p>
+      </div>
+      <div class="card">
+        <img src="image 57.png" alt="Custom Mold Manufacturing">
+        <h3>Custom Mold Manufacturing</h3>
+        <p>High-quality moulds tailored to client specifications.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-choose">
+    <h2>Why Choose Us?</h2>
+    <div class="reasons">
+      <div class="reason"><strong>🛠️ Precision & Quality</strong><p>Advanced CNC technology ensures accuracy and durability in every product.</p></div>
+      <div class="reason"><strong>🎨 Innovative Designs</strong><p>Our in-house products blend creativity with practicality for modern living.</p></div>
+      <div class="reason"><strong>🧩 Custom Solutions</strong><p>Flexible mould designs to meet unique customer needs and specifications.</p></div>
+      <div class="reason"><strong>🚚 Reliable Delivery</strong><p>Timely project completion with strict quality control measures.</p></div>
+    </div>
+  </section>
+
+  <section class="mission">
+    <h2>Our Mission</h2>
+    <p>To deliver reliable, high-quality wood products and subcontracting services that exceed customer expectations through innovation, consistency, and integrity.</p>
+    <div class="mission-images">
+      <img src="image 59.png" alt="">
+      <img src="image 60.png" alt="">
+      <img src="image 61.png" alt="">
+      <img src="image 62.png" alt="">
+    </div>
+  </section>
+
+  <section class="vision">
+    <h2>Our Vision</h2>
+    <p>To be a leading subcontractor in CNC and mould manufacturing while expanding our own product line with innovative, market-driven designs.</p>
+  </section>
+
+    <script>
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalQuantity = cart.reduce((sum, item) => sum + (item.quantity||1), 0);
+      const cartCountEl = document.getElementById("cartCount");
+      if (!cartCountEl) return;
+      if (totalQuantity > 0) {
+        cartCountEl.textContent = totalQuantity;
+        cartCountEl.style.display = "inline-block";
+      } else {
+        cartCountEl.style.display = "none";
+      }
+    }
+    document.addEventListener("DOMContentLoaded", updateCartCount);
+  </script>
+  <script src="common.js"></script>
+</body>
+</html>
